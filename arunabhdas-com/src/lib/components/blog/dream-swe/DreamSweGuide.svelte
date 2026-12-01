@@ -446,6 +446,73 @@
 			<h4>Dart and Flutter</h4>
 			<p>Skip standalone Dart, since Flutter ships a matching SDK. <code>flutter doctor</code> walks you through whatever is still missing.</p>
 			<CodeBlock id="flutter" />
+			<h4>Flutter versions with FVM</h4>
+			<p><a href="https://fvm.app" target="_blank" rel="noopener noreferrer">FVM</a> (Flutter Version Management) is a command-line tool that installs, manages, and switches between multiple Flutter SDK versions. Reach for it when you work on several Flutter projects that each need a different SDK. It downloads the SDKs itself, so you can use it instead of the Homebrew cask above and skip installing Flutter or Dart beforehand.</p>
+			<h5>1. Install FVM</h5>
+			<CodeBlock id="fvm-install" />
+			<p class="note"><b>No tap needed.</b> Older guides start with <code>brew tap leoafarias/fvm</code>. FVM now ships in Homebrew's main repository, so the plain install is enough.</p>
+			<h5>2. Install a Flutter SDK</h5>
+			<p>Start with the latest stable release. The other three commands are there for when a project needs something specific.</p>
+			<CodeBlock id="fvm-sdk" />
+			<h5>3. Set the global Flutter version</h5>
+			<p>Pick the SDK that plain <code>flutter</code> and <code>dart</code> should mean outside any project, then put it on your <code>PATH</code>:</p>
+			<CodeBlock id="fvm-global" />
+			<p>Check that both commands now come from FVM:</p>
+			<CodeBlock id="fvm-global-check" />
+			<p class="note ok"><b>You should see</b> a path under <code>~/fvm/default/bin</code>. That is FVM's default cache location, so adjust the <code>PATH</code> line if you moved the cache.</p>
+			<h5>4. Verify the environment</h5>
+			<CodeBlock id="fvm-doctor" />
+			<p>The doctor checks each piece Flutter depends on:</p>
+			<ul>
+				<li>Flutter SDK</li>
+				<li>Android SDK</li>
+				<li>Xcode and the iOS toolchain</li>
+				<li>CocoaPods</li>
+				<li>Chrome and web development</li>
+				<li>Connected devices</li>
+			</ul>
+			<h5>5. Create a new Flutter project</h5>
+			<CodeBlock id="fvm-new-project" />
+			<p>The <code>--pin</code> flag pins the project to the current stable release instead of the moving <code>stable</code> channel, so the version only changes when you change it.</p>
+			<h5>6. Add FVM to an existing project</h5>
+			<CodeBlock id="fvm-existing-project" />
+			<p>FVM adds two entries to the project:</p>
+			<CodeBlock id="fvm-tree" />
+			<p>Commit <code>.fvmrc</code> and keep <code>.fvm/</code> in <code>.gitignore</code>. FVM adds the ignore entry for you. Everyone on the team then builds with the same Flutter SDK.</p>
+			<h5>7. Point your IDE at the project SDK</h5>
+			<p><b>Android Studio and IntelliJ:</b> open <b>Settings, Languages &amp; Frameworks, Flutter</b> and set the Flutter SDK path to the project's symlink. Select the SDK folder itself, not its <code>bin</code> directory.</p>
+			<CodeBlock id="fvm-android-studio" />
+			<p><b>VS Code:</b> add this to the project's settings.</p>
+			<CodeBlock id="fvm-vscode" />
+			<h5>8. FVM command cheat sheet</h5>
+			<figure class="plate">
+				<div class="scroll">
+				<table class="shelf cmds">
+					<thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+					<tbody>
+						<tr><td><code>fvm releases</code></td><td>List available Flutter releases</td></tr>
+						<tr><td><code>fvm install stable</code></td><td>Install stable Flutter</td></tr>
+						<tr><td><code>fvm install 3.38.0</code></td><td>Install a specific version</td></tr>
+						<tr><td><code>fvm list</code></td><td>List installed SDKs</td></tr>
+						<tr><td><code>fvm global stable</code></td><td>Set the global Flutter SDK</td></tr>
+						<tr><td><code>fvm use stable --pin</code></td><td>Pin the project's Flutter SDK</td></tr>
+						<tr><td><code>fvm flutter doctor</code></td><td>Diagnose the environment</td></tr>
+						<tr><td><code>fvm flutter run</code></td><td>Run the application</td></tr>
+						<tr><td><code>fvm flutter build ios</code></td><td>Build the iOS application</td></tr>
+						<tr><td><code>fvm flutter build apk</code></td><td>Build an Android APK</td></tr>
+						<tr><td><code>fvm flutter pub get</code></td><td>Install dependencies</td></tr>
+						<tr><td><code>fvm dart run</code></td><td>Execute Dart</td></tr>
+						<tr><td><code>fvm remove 3.38.0</code></td><td>Remove an SDK</td></tr>
+						<tr><td><code>fvm cleanup</code></td><td>Show unused SDKs, add <code>--remove-unused</code> to delete them</td></tr>
+						<tr><td><code>brew upgrade fvm</code></td><td>Update FVM itself</td></tr>
+					</tbody>
+				</table>
+				</div>
+			</figure>
+			<h5>Quick install, copy and paste</h5>
+			<p>On a fresh Mac using zsh, this is all of it:</p>
+			<CodeBlock id="fvm-quick" />
+			<p class="note"><b>Recommended practice:</b> inside a project, always type <code>fvm flutter</code> instead of plain <code>flutter</code>. That way every command uses the project's pinned SDK and not the global one.</p>
 		</Step>
 
 		<Step n={11} slug="ides" leg="yellow" seg="ides" title="Add the heavyweight IDEs">

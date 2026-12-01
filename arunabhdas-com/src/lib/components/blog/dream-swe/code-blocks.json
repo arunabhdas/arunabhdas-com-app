@@ -179,6 +179,62 @@
 		"file": "",
 		"code": "brew install --cask flutter\nflutter doctor"
 	},
+	"fvm-install": {
+		"lang": "sh",
+		"file": "",
+		"code": "brew install fvm\nfvm --version"
+	},
+	"fvm-sdk": {
+		"lang": "sh",
+		"file": "",
+		"code": "fvm install stable    # latest stable release\nfvm releases          # everything available\nfvm install 3.38.0    # one specific version\nfvm list              # what is installed locally"
+	},
+	"fvm-global": {
+		"lang": "sh",
+		"file": "",
+		"code": "fvm global stable\necho 'export PATH=\"$HOME/fvm/default/bin:$PATH\"' >> ~/.zshrc\nsource ~/.zshrc"
+	},
+	"fvm-global-check": {
+		"lang": "sh",
+		"file": "",
+		"code": "flutter --version\ndart --version\nwhich flutter"
+	},
+	"fvm-doctor": {
+		"lang": "sh",
+		"file": "",
+		"code": "flutter doctor -v\n\n# Android only, if doctor asks for it\nflutter doctor --android-licenses"
+	},
+	"fvm-new-project": {
+		"lang": "sh",
+		"file": "",
+		"code": "fvm flutter create my_app\ncd my_app\nfvm use stable --pin\nfvm flutter run"
+	},
+	"fvm-existing-project": {
+		"lang": "sh",
+		"file": "",
+		"code": "cd ~/repos/my_flutter_project\nfvm use stable --pin\nfvm flutter pub get"
+	},
+	"fvm-tree": {
+		"lang": "text",
+		"file": "",
+		"out": true,
+		"code": "my_flutter_project/\n├── .fvm/\n│   └── flutter_sdk    # symlink to the cached SDK, ignored by git\n├── .fvmrc             # the pinned version, committed\n├── android/\n├── ios/\n├── lib/\n├── pubspec.yaml\n└── .gitignore"
+	},
+	"fvm-android-studio": {
+		"lang": "text",
+		"file": "Flutter SDK path",
+		"code": "/path/to/my_flutter_project/.fvm/flutter_sdk"
+	},
+	"fvm-vscode": {
+		"lang": "json",
+		"file": ".vscode/settings.json",
+		"code": "{\n  \"dart.flutterSdkPath\": \".fvm/flutter_sdk\"\n}"
+	},
+	"fvm-quick": {
+		"lang": "sh",
+		"file": "",
+		"code": "brew install fvm\nfvm install stable\nfvm global stable\necho 'export PATH=\"$HOME/fvm/default/bin:$PATH\"' >> ~/.zshrc\nsource ~/.zshrc\nflutter --version\nflutter doctor -v"
+	},
 	"vscode-install": {
 		"lang": "sh",
 		"file": "",
