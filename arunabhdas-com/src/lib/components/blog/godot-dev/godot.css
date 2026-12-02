@@ -1,0 +1,64 @@
+/* Styles for the Godot guide only: its country road, tables, and demos. */
+.godot-dev{--night:url(./assets/night.webp);--dawn:url(./assets/dawn.webp)}
+
+.godot-dev .creed{margin:1.2em 0;padding-left:.8em;border-left:3px solid var(--cursor);font:600 clamp(1.5rem,2.6vw,1.95rem)/1.14 var(--cond);color:var(--ice)}
+.godot-dev .stage{margin:0 0 1.1em;font-style:italic;color:var(--dim)}
+.godot-dev .scroll{overflow-x:auto}
+.godot-dev .step li b{color:var(--ice);font-weight:600}
+@media (prefers-reduced-motion:no-preference){.blog-guide.godot-dev .typed{animation:gdt-type .6s steps(13,end) .2s both}}
+@keyframes gdt-type{from{width:0}to{width:13ch}}
+
+/* tables */
+.godot-dev .need{width:100%;border-collapse:collapse;margin:1em 0 1.3em;font-size:1.0313rem;line-height:1.36}
+.godot-dev .need th{text-align:left;font-weight:500;color:var(--dim);padding:.3em 1.1em .3em 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.godot-dev .need td{padding:.46em 1.1em .46em 0;border-bottom:1px solid rgba(33,73,105,.5);vertical-align:top}
+.godot-dev .need td:first-child{color:var(--ice);white-space:nowrap}
+.godot-dev .need td.num{font:400 .875rem/1.6 var(--mono);white-space:nowrap}
+.godot-dev .need.reports{min-width:480px}
+.godot-dev .need.reports td:first-child{white-space:normal;width:34%;font-weight:500}
+.godot-dev .need.reports td:last-child{padding-right:0}
+
+/* 5: the flags */
+.godot-dev .deck{padding:1.05em 1.15em 1.15em;background:var(--well);border:1px solid var(--line);border-radius:7px}
+.godot-dev .deck-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.godot-dev .deck-row button{padding:.72em .2em .66em;background:#011423;border:1px solid var(--line);border-bottom:3px solid var(--cursor);border-radius:4px;color:var(--fg);font:500 .8125rem/1.2 var(--mono);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.godot-dev .deck-row button:hover{border-color:var(--cursor)}
+.godot-dev .deck-row button[aria-pressed="true"]{background:var(--sel);border-color:var(--cursor);color:var(--ice)}
+.godot-dev .deck-says{margin:.9em 0 0;padding:.1em 0 .1em .9em;border-left:3px solid var(--cursor);font-size:1.0625rem;line-height:1.45;min-height:7.4em}
+.godot-dev .deck-says b{display:block;font:500 .8125rem/1.7 var(--mono);color:var(--cursor)}
+.godot-dev .deck-says span{display:block;margin-top:.35em;color:var(--dim)}
+@media (max-width:620px){.godot-dev .deck-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 8: whose list of Android parts */
+.godot-dev .sdk{background:var(--well);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.godot-dev .sdk-tabs{display:flex;gap:4px;padding:.8em .9em 0}
+.godot-dev .sdk-tabs button{flex:1;padding:.62em .4em;background:#011423;border:1px solid var(--line);border-radius:4px;color:var(--fg);font:500 .78rem/1.2 var(--mono);cursor:pointer}
+.godot-dev .sdk-tabs button:hover{border-color:var(--cursor)}
+.godot-dev .sdk-tabs button[aria-pressed="true"]{background:var(--sel);border-color:var(--cursor);color:var(--ice)}
+.godot-dev .sdk dl{margin:.8em 0 0}
+.godot-dev .sdk-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.2em 1.2em;padding:.56em 1.05em;border-top:1px solid rgba(33,73,105,.6);box-shadow:inset 3px 0 0 var(--line)}
+.godot-dev .sdk-row.pinned{background:rgba(71,255,156,.055);box-shadow:inset 3px 0 0 var(--cursor)}
+.godot-dev .sdk-row dt{flex:1 1 13em;min-width:0;color:var(--ice);font-size:1.0313rem;line-height:1.3}
+.godot-dev .sdk-row dt small{display:block;font-size:.875rem;color:var(--dim)}
+.godot-dev .sdk-row dd{margin:0 0 0 auto;font:500 .78rem/1.4 var(--mono);color:var(--dim);white-space:nowrap}
+.godot-dev .sdk-row.pinned dd{color:var(--cursor)}
+.godot-dev .sdk-note{margin:0;padding:.75em 1.05em .85em;border-top:1px solid rgba(33,73,105,.6);font-size:1rem;line-height:1.4;color:var(--fg);min-height:4.2em}
+
+/* the last readout */
+.godot-dev .readout{justify-self:end;width:min(100%,430px);padding:1em 1.2em 1.15em;background:rgba(14,8,34,.74);border:1px solid rgba(255,214,150,.42);border-radius:8px;font:400 .84rem/1.6 var(--mono);color:#FFF3E2;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.godot-dev .readout .p1{color:var(--cursor)}
+.godot-dev .readout .big{font:800 clamp(2.3rem,5vw,3.6rem)/1.06 var(--cond);color:#FFF6DC}
+.godot-dev .readout .big.go2{color:var(--cursor)}
+@media (max-width:760px){.godot-dev .readout{justify-self:stretch;width:auto}}
+
+.godot-dev .clearing .say,.godot-dev .colophon{background:rgba(20,11,46,.68);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:4px}
+.godot-dev .clearing .say{padding:.7em .9em;margin-left:-.9em}
+.godot-dev .colophon{max-width:800px;padding:.8em 1em .6em;margin-left:-1em}
+@media (max-width:760px){.godot-dev .clearing .say,.godot-dev .colophon{margin-left:0}}
+@media print{
+  .godot-dev .deck-row,.godot-dev .sdk-tabs{display:none}
+  .godot-dev .clearing .say,.godot-dev .colophon{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;margin-left:0}
+  .godot-dev .creed,.godot-dev .need td:first-child,.godot-dev .step li b{color:#111}
+  .godot-dev .readout{background:none;color:#111;border-color:#bbb}
+  .godot-dev .readout .big{color:#111}
+}

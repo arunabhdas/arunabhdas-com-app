@@ -18,6 +18,17 @@ export type BlogPost = {
 
 const allPosts: BlogPost[] = [
 	{
+		slug: 'how-to-setup-godot-game-dev-environment-on-mac',
+		title: 'How to Setup Godot Game Dev Environment on Mac',
+		description:
+			'Twelve steps to Godot 4.7 on a Mac: the engine, a project made from the terminal, and the Android tools that turn it into a Meta Quest APK, with a script to check the result.',
+		date: '2026-12-01',
+		readingMinutes: 12,
+		tags: ['Godot', 'Game Dev', 'macOS', 'Android', 'Meta Quest'],
+		cover: '/blog/covers/how-to-setup-godot-game-dev-environment-on-mac.jpg',
+		coverAlt: 'A bare tree with a green lantern beside a country road at night, with the post title.'
+	},
+	{
 		slug: 'how-to-setup-android-dev-environment-on-mac',
 		title: 'How to Setup Android Dev Environment on Mac',
 		description:

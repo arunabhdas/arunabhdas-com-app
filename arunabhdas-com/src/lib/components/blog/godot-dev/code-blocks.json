@@ -1,0 +1,224 @@
+{
+	"mac-check": {
+		"lang": "sh",
+		"file": "",
+		"code": "uname -m                               # arm64 means Apple Silicon\nsysctl -n machdep.cpu.brand_string     # which chip\necho $(( $(sysctl -n hw.memsize) / 1073741824 )) GB memory\nsw_vers -productVersion                # macOS\ndf -g /System/Volumes/Data | awk 'NR==2 {print $4 \" GB free\"}'"
+	},
+	"mac-out": {
+		"lang": "text",
+		"file": "",
+		"code": "arm64\nApple M5 Max\n36 GB memory\n26.7\n5991 GB free",
+		"out": true
+	},
+	"have-check": {
+		"lang": "sh",
+		"file": "",
+		"code": "brew --version | head -1               # Homebrew, from the first guide\n/usr/libexec/java_home -v 17           # prints a path if a JDK 17 is installed\necho ${ANDROID_HOME:-not set}          # where the Android SDK is, if you have said\nls ~/Library/Android/sdk               # where Android Studio keeps it"
+	},
+	"have-out": {
+		"lang": "text",
+		"file": "",
+		"code": "Homebrew 7.0.18-31-g5673bd6\n/Users/coder/Library/Java/JavaVirtualMachines/jbr-17.0.14/Contents/Home\n/Users/coder/Library/Android/sdk\nbuild           cmdline-tools   extras          ndk             platforms       system-images\nbuild-tools     emulator        licenses        platform-tools  sources",
+		"out": true
+	},
+	"godot-install": {
+		"lang": "sh",
+		"file": "",
+		"code": "brew install --cask godot"
+	},
+	"godot-install-out": {
+		"lang": "text",
+		"file": "",
+		"code": "==> Moving App 'Godot.app' to '/Applications/Godot.app'\n==> Linking Binary 'Godot' to '/opt/homebrew/bin/godot'\n🍺  godot was successfully installed!",
+		"out": true
+	},
+	"godot-version": {
+		"lang": "sh",
+		"file": "",
+		"code": "godot --version"
+	},
+	"godot-version-out": {
+		"lang": "text",
+		"file": "",
+		"code": "4.7.2.stable.official.ed1daf0bf",
+		"out": true
+	},
+	"hello-make": {
+		"lang": "sh",
+		"file": "",
+		"code": "mkdir -p ~/gamedev/hello && cd ~/gamedev/hello\n\ncat > project.godot <<'EOF'\nconfig_version=5\n\n[application]\n\nconfig/name=\"Hello\"\n\n[physics]\n\n3d/physics_engine=\"Jolt Physics\"\nEOF\n\ncat > hello.gd <<'EOF'\nextends SceneTree\n\nfunc _initialize() -> void:\n\tprint(\"Godot \", Engine.get_version_info().string)\n\tprint(\"physics: \", ProjectSettings.get_setting(\"physics/3d/physics_engine\"))\n\tquit()\nEOF"
+	},
+	"hello-run": {
+		"lang": "sh",
+		"file": "",
+		"code": "godot --headless --path . -s hello.gd"
+	},
+	"hello-out": {
+		"lang": "text",
+		"file": "",
+		"code": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nGodot 4.7.2-stable (official)\nphysics: Jolt Physics",
+		"out": true
+	},
+	"hello-editor": {
+		"lang": "sh",
+		"file": "",
+		"code": "godot --editor --path ."
+	},
+	"broken-make": {
+		"lang": "sh",
+		"file": "",
+		"code": "cat > broken.gd <<'EOF'\nextends SceneTree\n\nfunc _initialize() -> void:\n\tvar n := maybe()\n\tquit()\nEOF\n\ngodot --headless --path . --check-only -s broken.gd; echo \"exit $?\""
+	},
+	"broken-out": {
+		"lang": "text",
+		"file": "",
+		"code": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\nSCRIPT ERROR: Parse Error: Function \"maybe()\" not found in base self.\n          at: GDScript::reload (res://broken.gd:4)\nSCRIPT ERROR: Parse Error: Cannot infer the type of \"n\" variable because the value doesn't have a set type.\n          at: GDScript::reload (res://broken.gd:4)\nERROR: Failed to load script \"res://broken.gd\" with error \"Parse error\".\n   at: load (modules/gdscript/gdscript_resource_format.cpp:46)\nexit 0",
+		"out": true
+	},
+	"check-all": {
+		"lang": "sh",
+		"file": "check.sh",
+		"code": "#!/bin/sh\n# check.sh: compile every script in this folder and name the ones that fail. It runs nothing.\nbad=0\nfor f in *.gd; do\n\terrors=$(godot --headless --path . --check-only -s \"$f\" 2>&1 | grep -E \"SCRIPT ERROR|at: GDScript\")\n\tif [ -n \"$errors\" ]; then\n\t\techo \"== $f\"\n\t\techo \"$errors\"\n\t\tbad=1\n\tfi\ndone\n[ $bad -eq 0 ] && echo \"all scripts compile\"\nexit $bad"
+	},
+	"templates-get": {
+		"lang": "sh",
+		"file": "",
+		"code": "cd ~/Downloads\ncurl -L -O https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz\n\n# the folder is named after the engine: its version string, up to the word stable\ndest=\"$HOME/Library/Application Support/Godot/export_templates/4.7.2.stable\"\nmkdir -p \"$dest\"\n\n# a .tpz is a zip: take the Android files out of it and leave the rest\nunzip -j Godot_v4.7.2-stable_export_templates.tpz \\\n  templates/android_source.zip templates/android_debug.apk \\\n  templates/android_release.apk templates/version.txt -d \"$dest\"\n\nls -lh \"$dest\""
+	},
+	"templates-out": {
+		"lang": "text",
+		"file": "",
+		"code": "total 872056\n-rw-r--r--@ 1 coder  staff   121M Aug 17 10:58 android_debug.apk\n-rw-r--r--@ 1 coder  staff   100M Aug 17 10:58 android_release.apk\n-rw-r--r--@ 1 coder  staff   204M Aug 17 10:58 android_source.zip\n-rw-r--r--@ 1 coder  staff    13B Aug 17 10:59 version.txt",
+		"out": true
+	},
+	"jdk-install": {
+		"lang": "sh",
+		"file": "",
+		"code": "/usr/libexec/java_home -v 17 || brew install --cask temurin@17"
+	},
+	"jdk-error": {
+		"lang": "text",
+		"file": "",
+		"code": "ERROR: Cannot export project with preset \"Meta Quest\" due to configuration errors:\nA valid Java SDK path is required in Editor Settings.",
+		"out": true
+	},
+	"jdk-tell": {
+		"lang": "sh",
+		"file": "",
+		"code": "settings=\"$HOME/Library/Application Support/Godot/editor_settings-4.7.tres\"\ngrep -n \"java_sdk_path\\|android_sdk_path\" \"$settings\"\n\n# fill the JDK path in, only if Godot left it empty\njdk=$(/usr/libexec/java_home -v 17)\nsed -i '' \"s|^export/android/java_sdk_path = \\\"\\\"|export/android/java_sdk_path = \\\"$jdk\\\"|\" \"$settings\"\ngrep -n \"java_sdk_path\" \"$settings\""
+	},
+	"jdk-tell-out": {
+		"lang": "text",
+		"file": "",
+		"code": "313:export/android/java_sdk_path = \"\"\n314:export/android/android_sdk_path = \"/Users/coder/Library/Android/sdk\"\n313:export/android/java_sdk_path = \"/Users/coder/Library/Java/JavaVirtualMachines/jbr-17.0.14/Contents/Home\"",
+		"out": true
+	},
+	"sdk-look": {
+		"lang": "sh",
+		"file": "",
+		"code": "sdk=${ANDROID_HOME:-$HOME/Library/Android/sdk}\nls \"$sdk/build-tools\" \"$sdk/platforms\" \"$sdk/ndk\"\n\"$sdk/platform-tools/adb\" version | head -2"
+	},
+	"sdk-look-out": {
+		"lang": "text",
+		"file": "",
+		"code": "/Users/coder/Library/Android/sdk/build-tools:\n33.0.1  34.0.0  35.0.0  36.0.0  36.1.0  37.0.0\n\n/Users/coder/Library/Android/sdk/ndk:\n30.0.14904198\n\n/Users/coder/Library/Android/sdk/platforms:\nandroid-34  android-36  android-36.1  android-37.0  android-CANARY\nAndroid Debug Bridge version 1.0.41\nVersion 37.0.0-14910828",
+		"out": true
+	},
+	"sdk-add": {
+		"lang": "sh",
+		"file": "",
+		"code": "sdk=${ANDROID_HOME:-$HOME/Library/Android/sdk}\n\"$sdk/cmdline-tools/latest/bin/sdkmanager\" \"platform-tools\" \"build-tools;36.1.0\" \"platforms;android-36\""
+	},
+	"plugin-get": {
+		"lang": "sh",
+		"file": "",
+		"code": "mkdir -p ~/gamedev/first && cd ~/gamedev/first\n\ncurl -L -o /tmp/vendors.zip https://github.com/GodotVR/godot_openxr_vendors/releases/download/5.2.0-stable/godotopenxrvendorsaddon.zip\nunzip -q /tmp/vendors.zip -d /tmp/vendors\n\n# the zip has a folder called asset at its root: the plugin goes in the project's addons folder\nmkdir -p addons\ncp -R /tmp/vendors/asset/addons/godotopenxrvendors addons/\nls addons/godotopenxrvendors"
+	},
+	"plugin-out": {
+		"lang": "text",
+		"file": "",
+		"code": "androidxr                       magicleap                       plugin.gdextension\nGodotOpenXRVendors_CHANGES.md   meta                            plugin.gdextension.uid\nkhronos                         pico",
+		"out": true
+	},
+	"project-make": {
+		"lang": "sh",
+		"file": "",
+		"code": "cat > project.godot <<'EOF'\nconfig_version=5\n\n[application]\n\nconfig/name=\"First\"\nrun/main_scene=\"res://main.tscn\"\nconfig/features=PackedStringArray(\"4.7\", \"GL Compatibility\")\n\n[physics]\n\n3d/physics_engine=\"Jolt Physics\"\n\n[rendering]\n\nrenderer/rendering_method=\"gl_compatibility\"\nrenderer/rendering_method.mobile=\"gl_compatibility\"\ntextures/vram_compression/import_etc2_astc=true\n\n[xr]\n\nopenxr/enabled=true\nopenxr/startup_alert=false\nopenxr/foveation_eye_tracked=false\nshaders/enabled=true\nEOF\n\ncat > main.gd <<'EOF'\nextends Node3D\n\nfunc _ready() -> void:\n\tvar xr := XRServer.find_interface(\"OpenXR\")\n\tif xr and xr.is_initialized():\n\t\tget_viewport().use_xr = true      # draw to the headset\n\tprint(\"in a headset: \", get_viewport().use_xr)\nEOF\n\ncat > main.tscn <<'EOF'\n[gd_scene load_steps=3 format=3]\n\n[ext_resource type=\"Script\" path=\"res://main.gd\" id=\"1\"]\n\n[sub_resource type=\"BoxMesh\" id=\"box\"]\n\n[node name=\"Main\" type=\"Node3D\"]\nscript = ExtResource(\"1\")\n\n[node name=\"XROrigin3D\" type=\"XROrigin3D\" parent=\".\"]\n\n[node name=\"XRCamera3D\" type=\"XRCamera3D\" parent=\"XROrigin3D\"]\n\n[node name=\"Box\" type=\"MeshInstance3D\" parent=\".\"]\ntransform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 1.2, -1.5)\nmesh = SubResource(\"box\")\n\n[node name=\"Sun\" type=\"DirectionalLight3D\" parent=\".\"]\ntransform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 0, 3, 0)\nEOF"
+	},
+	"project-run": {
+		"lang": "sh",
+		"file": "",
+		"code": "godot --headless --xr-mode off --path . --quit-after 5"
+	},
+	"project-run-out": {
+		"lang": "text",
+		"file": "",
+		"code": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\nin a headset: false",
+		"out": true
+	},
+	"preset-make": {
+		"lang": "sh",
+		"file": "",
+		"code": "cat > export_presets.cfg <<'EOF'\n[preset.0]\n\nname=\"Meta Quest\"\nplatform=\"Android\"\nrunnable=true\nexport_filter=\"all_resources\"\ninclude_filter=\"\"\nexclude_filter=\"\"\nexport_path=\"build/first.apk\"\n\n[preset.0.options]\n\ngradle_build/use_gradle_build=true\narchitectures/armeabi-v7a=false\narchitectures/arm64-v8a=true\npackage/unique_name=\"com.example.first\"\nxr_features/xr_mode=1\nxr_features/enable_meta_plugin=true\nEOF"
+	},
+	"preset-error": {
+		"lang": "text",
+		"file": "",
+		"code": "ERROR: Couldn't find the given section \"preset.0\" and key \"include_filter\", and no default was given.\nERROR: Couldn't find the given section \"preset.0\" and key \"exclude_filter\", and no default was given.",
+		"out": true
+	},
+	"build-apk": {
+		"lang": "sh",
+		"file": "",
+		"code": "export JAVA_HOME=$(/usr/libexec/java_home -v 17)\nmkdir -p build\ngodot --headless --xr-mode off --path . --install-android-build-template --export-debug \"Meta Quest\" build/first.apk\nls -lh build/first.apk"
+	},
+	"build-out": {
+		"lang": "text",
+		"file": "",
+		"code": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\nERROR: No project icon specified. Please specify one in the Project Settings under Application -> Config -> Icon\n   at: load_icon_refs (platform/android/export/export_plugin.cpp:1941)\n0 param: --xr_mode_openxr\n1 param: --fullscreen\n2 param: --background_color\n3 param: #000000\n-rw-r--r--@ 1 coder  staff    80M Dec  1 22:41 build/first.apk",
+		"out": true
+	},
+	"apk-read": {
+		"lang": "sh",
+		"file": "",
+		"code": "aapt2=${ANDROID_HOME:-$HOME/Library/Android/sdk}/build-tools/36.1.0/aapt2\n$aapt2 dump badging build/first.apk | grep -E \"^package|uses-permission|uses-feature|native-code\"\n$aapt2 dump xmltree --file AndroidManifest.xml build/first.apk | grep -oE \"com.oculus.intent.category.VR|quest2[a-z0-9|]*\" | sort -u"
+	},
+	"apk-out": {
+		"lang": "text",
+		"file": "",
+		"code": "package: name='com.example.first' versionCode='1' versionName='1.0.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'\nuses-permission: name='org.khronos.openxr.permission.OPENXR'\nuses-permission: name='org.khronos.openxr.permission.OPENXR_SYSTEM'\n  uses-feature-not-required: name='android.hardware.vr.headtracking' version='1'\n  uses-feature: name='android.hardware.faketouch'\n  uses-feature: name='android.hardware.screen.landscape'\nnative-code: 'arm64-v8a'\ncom.oculus.intent.category.VR\nquest2|quest3|quest3s|questpro",
+		"out": true
+	},
+	"key-env": {
+		"lang": "sh",
+		"file": "",
+		"code": "export GODOT_ANDROID_KEYSTORE_DEBUG_PATH=~/.android/debug.keystore\nexport GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey\nexport GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android"
+	},
+	"adb-install": {
+		"lang": "sh",
+		"file": "",
+		"code": "# the headset should be listed as \"device\", not \"unauthorized\"\nadb devices\nadb install -r build/first.apk"
+	},
+	"import-twice": {
+		"lang": "sh",
+		"file": "",
+		"code": "godot --headless --xr-mode off --path . --import; echo \"exit $?\"\ngodot --headless --xr-mode off --path . --import; echo \"exit $?\""
+	},
+	"import-out": {
+		"lang": "text",
+		"file": "",
+		"code": "handle_crash: Program crashed with signal 11\nEngine version: Godot Engine v4.7.2.stable.official (ed1daf0bf001b61586d9930840f2f1394092c079)\nexit 134\nexit 0",
+		"out": true
+	},
+	"check": {
+		"lang": "sh",
+		"file": "check.zsh",
+		"code": "#!/bin/zsh\n# check.zsh: read what Godot 4.7 needs from this Mac, to run and to export for Android. It changes nothing.\ndata=\"$HOME/Library/Application Support/Godot\"\nsdk=${ANDROID_HOME:-$HOME/Library/Android/sdk}\ntypeset -A tone=(✓ green ! yellow ✗ red)\nrow() {  # mark, label, what was found\n  print -P \"%F{${tone[$1]}}$1%f ${(r:16:)2} $3\"\n}\n\nif [[ $(uname -m) == arm64 ]]; then row ✓ chip \"$(sysctl -n machdep.cpu.brand_string)\"\nelse row ! chip \"$(sysctl -n machdep.cpu.brand_string), this guide was written on Apple Silicon\"; fi\n\ngd=$(godot --version 2>/dev/null)\nif   [[ -z $gd ]];        then row ✗ Godot \"no godot on the PATH\"\nelif [[ $gd == 4.7.* ]];  then row ✓ Godot \"$gd\"\nelse row ! Godot \"$gd, the numbers in this guide are for 4.7\"; fi\n\nver=${gd%.official*}   # 4.7.2.stable, the name of the templates folder\nif [[ -n $gd && -f $data/export_templates/$ver/android_source.zip ]]; then row ✓ templates \"$ver\"\nelse row ✗ templates \"no android_source.zip in export_templates/${ver:-?}\"; fi\n\nif jdk=$(/usr/libexec/java_home -v 17 2>/dev/null); then row ✓ \"JDK 17\" \"$jdk\"\nelse row ✗ \"JDK 17\" \"none installed\"; fi\n\ntold=$(sed -n 's|^export/android/java_sdk_path = \"\\(.*\\)\"|\\1|p' \"$data\"/editor_settings-4.*.tres 2>/dev/null | tail -1)\nif   [[ -x $told/bin/java ]]; then row ✓ \"Godot's JDK\" \"$told\"\nelif [[ -n $JAVA_HOME ]];     then row ! \"Godot's JDK\" \"not in its settings, JAVA_HOME is $JAVA_HOME\"\nelse row ✗ \"Godot's JDK\" \"Godot has not been told where the JDK is\"; fi\n\nif [[ -x $sdk/platform-tools/adb ]]; then row ✓ \"Android SDK\" \"$sdk\"\nelse row ✗ \"Android SDK\" \"no platform-tools in $sdk\"; fi\n\nfor part in build-tools/36.1.0 platforms/android-36; do\n  if [[ -d $sdk/$part ]]; then row ✓ \"${part%%/*}\" \"${part#*/}\"\n  else row ✗ \"${part%%/*}\" \"${part#*/} is not installed\"; fi\ndone\n\nkey=${GODOT_ANDROID_KEYSTORE_DEBUG_PATH:-$data/keystores/debug.keystore}\nif [[ -f $key ]]; then row ✓ \"debug key\" \"$key\"\nelse row ! \"debug key\" \"none yet, Godot makes one on the first export\"; fi"
+	},
+	"check-out": {
+		"lang": "text",
+		"file": "",
+		"code": "✓ chip             Apple M5 Max\n✓ Godot            4.7.2.stable.official.ed1daf0bf\n✓ templates        4.7.2.stable\n✓ JDK 17           /Users/coder/Library/Java/JavaVirtualMachines/jbr-17.0.14/Contents/Home\n✓ Godot's JDK      /Users/coder/Library/Java/JavaVirtualMachines/jbr-17.0.14/Contents/Home\n✓ Android SDK      /Users/coder/Library/Android/sdk\n✓ build-tools      36.1.0\n✓ platforms        android-36\n✓ debug key        /Users/coder/Library/Application Support/Godot/keystores/debug.keystore",
+		"out": true
+	}
+}
