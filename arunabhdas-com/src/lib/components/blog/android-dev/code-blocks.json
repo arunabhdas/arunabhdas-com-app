@@ -1,0 +1,144 @@
+{
+	"mac-check": {
+		"lang": "sh",
+		"file": "",
+		"code": "uname -m                               # arm64 means Apple Silicon\nsysctl -n machdep.cpu.brand_string     # which chip\necho $(( $(sysctl -n hw.memsize) / 1073741824 )) GB memory\nsw_vers -productVersion                # macOS\ndf -g /System/Volumes/Data | awk 'NR==2 {print $4 \" GB free\"}'"
+	},
+	"studio-brew": {
+		"lang": "sh",
+		"file": "",
+		"code": "brew install --cask android-studio"
+	},
+	"studio-check": {
+		"lang": "sh",
+		"file": "",
+		"code": "defaults read \"/Applications/Android Studio.app/Contents/Info\" CFBundleShortVersionString"
+	},
+	"sdk-ls": {
+		"lang": "sh",
+		"file": "",
+		"code": "ls ~/Library/Android/sdk"
+	},
+	"env-apply": {
+		"lang": "sh",
+		"file": "",
+		"code": "cat >> ~/.zshrc <<'EOF'\n\n# Android: the SDK, and the three folders of tools inside it\nexport ANDROID_HOME=\"$HOME/Library/Android/sdk\"\nexport PATH=\"$ANDROID_HOME/cmdline-tools/latest/bin:$PATH\"\nexport PATH=\"$ANDROID_HOME/emulator:$PATH\"\nexport PATH=\"$ANDROID_HOME/platform-tools:$PATH\"\nEOF\n\nexec zsh -l"
+	},
+	"env-check": {
+		"lang": "sh",
+		"file": "",
+		"code": "echo $ANDROID_HOME\ncommand -v adb emulator sdkmanager avdmanager\nadb --version"
+	},
+	"jdk-studio": {
+		"lang": "sh",
+		"file": "",
+		"code": "cat >> ~/.zshrc <<'EOF'\n\n# One JDK for Gradle, in Android Studio and in the terminal\nexport JAVA_HOME=\"/Applications/Android Studio.app/Contents/jbr/Contents/Home\"\nEOF\n\nexec zsh -l"
+	},
+	"jdk-check": {
+		"lang": "sh",
+		"file": "",
+		"code": "echo $JAVA_HOME\njava -version"
+	},
+	"sdk-list": {
+		"lang": "sh",
+		"file": "",
+		"code": "sdkmanager --list_installed     # what you have\nsdkmanager --list               # everything Google offers, a long list"
+	},
+	"sdk-install": {
+		"lang": "sh",
+		"file": "",
+		"code": "# quote every name: the semicolons would otherwise end the command\nsdkmanager \"platform-tools\" \"emulator\" \"platforms;android-36\" \"build-tools;36.0.0\"\n\nsdkmanager --update             # bring every installed package up to date\nsdkmanager --licenses           # read and accept anything still pending"
+	},
+	"android-cli": {
+		"lang": "sh",
+		"file": "",
+		"code": "android info                                   # which SDK it is looking at\nandroid sdk list                               # installed packages\nandroid sdk list --all \"platforms/*\"           # what is on offer\nandroid sdk install platforms/android-36       # slashes here, not semicolons\nandroid sdk update"
+	},
+	"accel-check": {
+		"lang": "sh",
+		"file": "",
+		"code": "emulator -accel-check"
+	},
+	"avd-create": {
+		"lang": "sh",
+		"file": "",
+		"code": "# the system image: this Android release, with Google Play, built for Apple Silicon\nsdkmanager \"system-images;android-36;google_apis_playstore;arm64-v8a\"\n\n# hardware profiles to choose from\navdmanager list device -c\n\n# name it, point it at the image, give it a profile\navdmanager create avd -n phone -d medium_phone \\\n  -k \"system-images;android-36;google_apis_playstore;arm64-v8a\""
+	},
+	"avd-run": {
+		"lang": "sh",
+		"file": "",
+		"code": "emulator -list-avds\nemulator -avd phone"
+	},
+	"avd-flags": {
+		"lang": "sh",
+		"file": "",
+		"code": "emulator -avd phone -no-snapshot-load   # a full boot, ignoring the saved state\nemulator -avd phone -wipe-data          # back to a factory-fresh device"
+	},
+	"app-build": {
+		"lang": "sh",
+		"file": "",
+		"code": "cd ~/AndroidStudioProjects/MyApplication\n./gradlew --version          # which Gradle, and which JVM is running it\n./gradlew assembleDebug      # build the debug APK\nls app/build/outputs/apk/debug"
+	},
+	"app-install": {
+		"lang": "sh",
+		"file": "",
+		"code": "adb devices                  # the emulator from step 9 should be listed\n./gradlew installDebug       # build if needed, then install on it"
+	},
+	"adb-devices": {
+		"lang": "sh",
+		"file": "",
+		"code": "adb devices"
+	},
+	"adb-devices-out": {
+		"lang": "text",
+		"file": "",
+		"code": "List of devices attached\nemulator-5554\tdevice\n4A121FDJH000XY\tunauthorized",
+		"out": true
+	},
+	"adb-pair": {
+		"lang": "sh",
+		"file": "",
+		"code": "# the address, port, and six-digit code are on the phone's pairing screen\nadb pair 192.168.1.24:37215\nadb devices"
+	},
+	"adb-daily": {
+		"lang": "sh",
+		"file": "",
+		"code": "adb install -r app/build/outputs/apk/debug/app-debug.apk   # install, replacing the old one\nadb logcat                                                # the device's log, live\nadb shell                                                 # a shell on the device\nadb exec-out screencap -p > screen.png                    # a screenshot, onto your Mac"
+	},
+	"gradle-props": {
+		"lang": "ini",
+		"file": "~/.gradle/gradle.properties",
+		"code": "# More heap for the Gradle daemon, and the collector Google suggests trying\norg.gradle.jvmargs=-Xmx6g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8 -XX:+UseParallelGC -XX:MaxMetaspaceSize=1g\n\n# Reuse the result of the configuration phase between builds\norg.gradle.configuration-cache=true"
+	},
+	"gradle-props-make": {
+		"lang": "sh",
+		"file": "",
+		"code": "mkdir -p ~/.gradle\n${EDITOR:-nano} ~/.gradle/gradle.properties"
+	},
+	"gradle-stop": {
+		"lang": "sh",
+		"file": "",
+		"code": "./gradlew --stop"
+	},
+	"fix-sdk-dir": {
+		"lang": "sh",
+		"file": "",
+		"code": "# from the project folder\necho \"sdk.dir=$ANDROID_HOME\" > local.properties"
+	},
+	"fix-adb": {
+		"lang": "sh",
+		"file": "",
+		"code": "adb kill-server\nadb start-server\nadb devices"
+	},
+	"doctor": {
+		"lang": "sh",
+		"file": "doctor.zsh",
+		"code": "#!/bin/zsh\n# doctor.zsh: read what Android development needs from this Mac. It changes nothing.\nautoload -Uz is-at-least\nsdk=${ANDROID_HOME:-$HOME/Library/Android/sdk}\nstudio=\"/Applications/Android Studio.app\"\ntypeset -A tone=(✓ green ! yellow ✗ red)\nrow() {  # mark, label, what was found\n  print -P \"%F{${tone[$1]}}$1%f ${(r:15:)2} ${3//\\%/%%}\"\n}\n\nchip=$(sysctl -n machdep.cpu.brand_string)\nif [[ $(uname -m) == arm64 ]]; then row ✓ chip \"$chip\"\nelse row ! chip \"$chip, Google is phasing out Intel Macs\"; fi\n\nram=$(( $(sysctl -n hw.memsize) / 1073741824 ))\nif   (( ram >= 16 )); then row ✓ memory \"$ram GB\"\nelif (( ram >= 8 ));  then row ! memory \"$ram GB, the emulator wants 16\"\nelse row ✗ memory \"$ram GB, Android Studio's minimum is 8\"; fi\n\nos=$(sw_vers -productVersion)\nif is-at-least 12 $os; then row ✓ macOS \"$os\"\nelse row ✗ macOS \"$os, the minimum is macOS 12\"; fi\n\nfree=$(df -g /System/Volumes/Data | awk 'NR==2 {print $4}')\nif   (( free >= 32 )); then row ✓ \"free disk\" \"$free GB\"\nelif (( free >= 16 )); then row ! \"free disk\" \"$free GB, Google recommends 32\"\nelse row ✗ \"free disk\" \"$free GB, Studio and the emulator need 16\"; fi\n\nif [[ -d $studio ]]; then\n  row ✓ \"Android Studio\" \"$(defaults read \"$studio/Contents/Info\" CFBundleShortVersionString)\"\nelse row ✗ \"Android Studio\" \"not in /Applications\"; fi\n\nif   [[ -z $ANDROID_HOME ]]; then row ✗ ANDROID_HOME \"not set in this shell\"\nelif [[ ! -d $ANDROID_HOME ]]; then row ✗ ANDROID_HOME \"$ANDROID_HOME does not exist yet\"\nelse row ✓ ANDROID_HOME \"$ANDROID_HOME\"; fi\n\nfor tool in adb emulator sdkmanager avdmanager; do\n  where=$(command -v $tool)\n  if   [[ -z $where ]];         then row ✗ $tool \"not on PATH\"\n  elif [[ $where != $sdk/* ]];  then row ! $tool \"$where, which is outside the SDK\"\n  else row ✓ $tool \"${where#$sdk/}\"; fi\ndone\n\nif [[ -n $JAVA_HOME && -x $JAVA_HOME/bin/java ]]; then\n  jv=$(\"$JAVA_HOME/bin/java\" -version 2>&1 | awk -F'\"' 'NR==1 {print $2}')\n  if is-at-least 17 $jv; then row ✓ JAVA_HOME \"Java $jv\"\n  else row ✗ JAVA_HOME \"Java $jv, the Gradle plugin needs 17\"; fi\nelse row ✗ JAVA_HOME \"not set, so Gradle has no JDK in a terminal\"; fi\n\nnewest() { ls \"$sdk/$1\" 2>/dev/null | sort -V | tail -1 }\np=$(newest platforms)\nif [[ -n $p ]]; then row ✓ platform \"$p\"; else row ✗ platform \"none installed\"; fi\nb=$(newest build-tools)\nif [[ -n $b ]]; then row ✓ build-tools \"$b\"; else row ✗ build-tools \"none installed\"; fi\n\nimages=($sdk/system-images/*/*/arm64-v8a(N/))\nif (( $#images )); then row ✓ \"system image\" \"${images[-1]#$sdk/system-images/}\"\nelse row ! \"system image\" \"no arm64-v8a image, so no emulator yet\"; fi\n\navds=(${(f)\"$(emulator -list-avds 2>/dev/null)\"})\nif (( $#avds )); then row ✓ emulators \"${(j:, :)avds}\"\nelse row ! emulators \"no virtual device yet\"; fi\n\nphones=(${(f)\"$(adb devices 2>/dev/null | awk 'NR>1 && NF {print $1 \" (\" $2 \")\"}')\"})\nif (( $#phones )); then row ✓ devices \"${(j:, :)phones}\"\nelse row ! devices \"nothing attached\"; fi"
+	},
+	"doctor-out": {
+		"lang": "text",
+		"file": "",
+		"code": "✓ chip            Apple M5 Max\n✓ memory          128 GB\n✓ macOS           27.2.1\n✓ free disk       3392 GB\n✗ Android Studio  not in /Applications\n✗ ANDROID_HOME    /Users/you/Library/Android/sdk does not exist yet\n✗ adb             not on PATH\n✗ emulator        not on PATH\n✗ sdkmanager      not on PATH\n✗ avdmanager      not on PATH\n✗ JAVA_HOME       not set, so Gradle has no JDK in a terminal\n✗ platform        none installed\n✗ build-tools     none installed\n! system image    no arm64-v8a image, so no emulator yet\n! emulators       no virtual device yet\n! devices         nothing attached",
+		"out": true
+	}
+}

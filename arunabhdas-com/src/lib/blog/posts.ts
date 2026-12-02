@@ -18,6 +18,17 @@ export type BlogPost = {
 
 const allPosts: BlogPost[] = [
 	{
+		slug: 'how-to-setup-android-dev-environment-on-mac',
+		title: 'How to Setup Android Dev Environment on Mac',
+		description:
+			'Thirteen steps to Android development on a Mac: Android Studio, the SDK, one JDK, an emulator, and a real phone, with a script to check the result.',
+		date: '2026-12-01',
+		readingMinutes: 16,
+		tags: ['Android', 'Android Studio', 'macOS', 'Gradle', 'Kotlin'],
+		cover: '/blog/covers/how-to-setup-android-dev-environment-on-mac.jpg',
+		coverAlt: 'A glass greenhouse lit green from inside at night, with a beacon on its roof, with the post title.'
+	},
+	{
 		slug: 'how-to-setup-game-dev-environment-on-mac',
 		title: 'How to Setup Game Dev Environment on Mac',
 		description:

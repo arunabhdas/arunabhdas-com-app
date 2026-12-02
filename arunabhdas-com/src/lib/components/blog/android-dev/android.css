@@ -1,0 +1,71 @@
+/* Styles for the Android Dev guide only: its greenhouse, tables, dialogs, and demo. */
+.android-dev{--night:url(./assets/night.webp);--dawn:url(./assets/dawn.webp)}
+
+.android-dev .creed{margin:1.2em 0;padding-left:.8em;border-left:3px solid var(--cursor);font:600 clamp(1.5rem,2.6vw,1.95rem)/1.14 var(--cond);color:var(--ice)}
+.android-dev .scroll{overflow-x:auto}
+.android-dev .step li b{color:var(--ice);font-weight:600}
+@media (prefers-reduced-motion:no-preference){.blog-guide.android-dev .typed{animation:ad-type .7s steps(14,end) .2s both}}
+@keyframes ad-type{from{width:0}to{width:14ch}}
+
+/* tables */
+.android-dev .need{width:100%;border-collapse:collapse;margin:1em 0 1.3em;font-size:1.0313rem;line-height:1.36}
+.android-dev .need th{text-align:left;font-weight:500;color:var(--dim);padding:.3em 1.1em .3em 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.android-dev .need td{padding:.46em 1.1em .46em 0;border-bottom:1px solid rgba(33,73,105,.5);vertical-align:top}
+.android-dev .need td:first-child{color:var(--ice);white-space:nowrap}
+.android-dev .need td.num{font:400 .875rem/1.6 var(--mono);white-space:nowrap}
+.android-dev .need td:last-child{padding-right:0}
+.android-dev .need.wrap{min-width:480px}
+.android-dev .need.wrap td:first-child{white-space:normal;width:36%;font-weight:500}
+.android-dev .need.places td:first-child{font:400 .875rem/1.6 var(--mono);color:var(--cursor)}
+
+/* a dialog, as text */
+.android-dev .pane{background:rgba(27,31,36,.95);border:1px solid #3d4750;border-radius:10px;overflow:hidden;font:400 .9688rem/1.3 var(--sans);color:#E7ECF0;box-shadow:0 14px 40px rgba(0,0,0,.34)}
+.android-dev .ptitle{display:flex;align-items:center;gap:.8em;margin:0;padding:.55em .95em;background:#262b31;border-bottom:1px solid #171b1f;font:500 .75rem/1.4 var(--mono);color:#AEBBC6}
+.android-dev .ptitle span{display:flex;gap:5px}
+.android-dev .ptitle i{width:9px;height:9px;border-radius:50%;background:#4b545d}
+.android-dev .ptabs{display:flex;gap:1.4em;margin:0;padding:.5em .95em 0;border-bottom:1px solid rgba(74,85,96,.55);font:500 .8125rem/1.9 var(--sans);color:#9AA7B2}
+.android-dev .ptabs b{color:#fff;font-weight:600;box-shadow:inset 0 -2px 0 var(--cursor)}
+.android-dev .pane dl{margin:0}
+.android-dev .prow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3em 1.2em;padding:.6em .95em;border-top:1px solid rgba(74,85,96,.55)}
+.android-dev .prow:first-child{border-top:0}
+.android-dev .prow.key{background:rgba(71,255,156,.055);box-shadow:inset 3px 0 0 var(--cursor)}
+.android-dev .prow dt{flex:1 1 13em;min-width:0}
+.android-dev .prow dt small{display:block;font-size:.8125rem;color:#9AA7B2}
+.android-dev .prow dd{flex:0 1 auto;margin:0 0 0 auto;text-align:right}
+.android-dev .val{font:500 .75rem/1.3 var(--mono);color:#C9D3DC}
+.android-dev .prow.key .val{color:var(--cursor)}
+
+/* 6: where each tool lives */
+.android-dev .tm{background:var(--well);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.android-dev .tm-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:.8em .9em 0}
+.android-dev .tm-row button{padding:.62em .2em;background:#011423;border:1px solid var(--line);border-radius:4px;color:var(--fg);font:500 .78rem/1.2 var(--mono);cursor:pointer}
+.android-dev .tm-row button:hover{border-color:var(--cursor)}
+.android-dev .tm-row button[aria-pressed="true"]{background:var(--sel);border-color:var(--cursor);color:var(--ice)}
+.android-dev .tm dl{margin:.8em 0 0}
+.android-dev .tm-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2em 1.2em;padding:.5em 1.05em;border-top:1px solid rgba(33,73,105,.6);box-shadow:inset 3px 0 0 var(--line)}
+.android-dev .tm-line.on{background:rgba(71,255,156,.055);box-shadow:inset 3px 0 0 var(--cursor)}
+.android-dev .tm-line dt{flex:0 0 7.2em;font:500 .78rem/1.6 var(--mono);color:var(--dim)}
+.android-dev .tm-line dd{flex:1 1 14em;min-width:0;margin:0;color:var(--ice);font-size:1.0313rem;line-height:1.35}
+.android-dev .tm-line.on dd{color:var(--cursor)}
+.android-dev .tm-says{margin:0;padding:.75em 1.05em .85em;border-top:1px solid rgba(33,73,105,.6);font-size:1rem;line-height:1.4;color:var(--fg);min-height:4.4em}
+@media (max-width:620px){.android-dev .tm-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* the last readout */
+.android-dev .readout{justify-self:end;width:min(100%,430px);padding:1em 1.2em 1.15em;background:rgba(14,8,34,.74);border:1px solid rgba(255,214,150,.42);border-radius:8px;font:400 .84rem/1.6 var(--mono);color:#FFF3E2;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.android-dev .readout .p1{color:var(--cursor)}
+.android-dev .readout .big{font:800 clamp(2.3rem,5vw,3.6rem)/1.06 var(--cond);color:#FFF6DC}
+.android-dev .readout .big.go2{color:var(--cursor)}
+@media (max-width:760px){.android-dev .readout{justify-self:stretch;width:auto}}
+
+.android-dev .clearing .say,.android-dev .colophon{background:rgba(20,11,46,.68);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:4px}
+.android-dev .clearing .say{padding:.7em .9em;margin-left:-.9em}
+.android-dev .colophon{max-width:800px;padding:.8em 1em .6em;margin-left:-1em}
+@media (max-width:760px){.android-dev .clearing .say,.android-dev .colophon{margin-left:0}}
+@media print{
+  .android-dev .tm-row{display:none}
+  .android-dev .clearing .say,.android-dev .colophon{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;margin-left:0}
+  .android-dev .creed,.android-dev .need td:first-child,.android-dev .step li b{color:#111}
+  .android-dev .readout{background:none;color:#111;border-color:#bbb}
+  .android-dev .readout .big{color:#111}
+}
+.android-dev .need.wrap td:last-child code{white-space:nowrap}
