@@ -14,6 +14,13 @@
 	import { GUIDE_KEY, GuideProgress } from '../guide/progress.svelte';
 	import ToolMap from './ToolMap.svelte';
 	import blocks from './code-blocks.json';
+	import wizard1 from './assets/wizard-1.webp';
+	import wizard2 from './assets/wizard-2.webp';
+	import wizard3 from './assets/wizard-3.webp';
+	import wizard4 from './assets/wizard-4.webp';
+	import wizard5 from './assets/wizard-5.webp';
+	import wizard6 from './assets/wizard-6.webp';
+	import wizard7 from './assets/wizard-7.webp';
 	import '../guide/guide-base.css';
 	import './android.css';
 	import '../guide/guide-end.css';
@@ -59,6 +66,12 @@
 		{ label: 'CMake', hint: 'Only alongside the NDK', value: 'Your call' }
 	];
 </script>
+
+{#snippet shot(src: string, alt: string)}
+	<figure class="plate shots">
+		<a href={src} target="_blank" rel="noopener"><img {src} {alt} width="1400" height="1055" loading="lazy" /></a>
+	</figure>
+{/snippet}
 
 <div class="blog-guide android-dev">
 	<a class="skip" href="#guide">Skip to the guide</a>
@@ -188,25 +201,51 @@
 			<p class="note"><b>Skip the other Android casks.</b> Homebrew also offers <code>android-commandlinetools</code> and <code>android-platform-tools</code>. They are good on a build server that has no IDE. Here they would create a second SDK in a different folder, which is exactly what rule one is there to prevent.</p>
 		</Step>
 
-		<Step n={4} slug="wizard" leg="green" seg="studio" title="Let the setup wizard build the SDK">
-			<p>Open Android Studio. The first launch is a wizard, and its whole job is to create the SDK folder from step 2.</p>
+		<Step n={4} slug="wizard" leg="green" seg="studio" title="Run the setup wizard, the Custom way">
+			<p>Open Android Studio. The first launch is a wizard, and its whole job is to create the SDK folder from step 2. It may first ask whether to import settings from an older install and whether to send usage statistics to Google. Answer those as you like. Then come six screens.</p>
+			<h4>1. Welcome</h4>
+			<p>Nothing to decide. Click <b>Next</b>.</p>
+			{@render shot(wizard1, 'The Welcome screen of the Android Studio Setup Wizard, with Cancel, Previous, Next, and Finish buttons.')}
+			<h4>2. Install Type</h4>
+			<p>Choose <b>Custom</b>. Standard installs much the same things, but it does so without showing you. Custom puts every component, its size, and the folder it is going to on screen before anything is downloaded, which is exactly what rule one asks for.</p>
+			{@render shot(wizard2, 'The Install Type screen with two options, Standard and Custom. Custom is selected.')}
+			<h4>3. SDK Components Setup</h4>
 			<ul>
-				<li>If it asks about importing settings, choose <b>Do not import settings</b> unless you are moving from an older install.</li>
-				<li>Decide whether to send usage statistics to Google. Either answer works.</li>
-				<li>On <b>Install Type</b>, choose <b>Standard</b>.</li>
-				<li>On <b>Verify Settings</b>, read the summary. The SDK folder should be <code>~/Library/Android/sdk</code>, written out in full with your username.</li>
-				<li>On <b>License Agreement</b>, click each license in the left list and choose <b>Accept</b>. <b>Finish</b> stays grey until every one is accepted.</li>
-				<li>Click <b>Finish</b> and let it download.</li>
+				<li><b>Android SDK</b> and <b>Android SDK Platform</b> are ticked and greyed out. They are required. The platform is the newest release, which on my Mac was Android 17.0, API level 37.0.</li>
+				<li>Tick <b>Android Virtual Device</b>. At about 2 GB it is most of the download, and it is the system image an emulator boots from. Taking it now saves a second wait in step 9.</li>
+				<li>Read <b>Android SDK Location</b>. It should be <code>/Users/</code>, your username, then <code>/Library/Android/sdk</code>. Leave it alone. Every tutorial, script, and answer you find later assumes that path, and so does the rest of this guide.</li>
+				<li>Compare <b>Total download size</b> with <b>Available disk space</b> at the bottom right, then click <b>Next</b>.</li>
 			</ul>
-			<p>Leave the SDK location alone. Every tutorial, script, and answer you find later assumes that path, and so does the rest of this guide.</p>
-			<p>When the downloads end you are on the Welcome screen. Look at what arrived:</p>
+			{@render shot(wizard3, 'The SDK Components Setup screen. Android SDK, Android SDK Platform, Android 17.0 API 37.0, and Android Virtual Device are ticked. The Android SDK Location is Library/Android/sdk in the home folder. Total download size is 2.61 GB.')}
+			<h4>4. Verify Settings</h4>
+			<p>This is the receipt, and the reason for choosing Custom. Check two lines before you go on.</p>
+			<ul>
+				<li><b>SDK Folder</b> is still <code>~/Library/Android/sdk</code>, written out in full.</li>
+				<li>The system image says <b>ARM 64 v8a</b>. That is rule three: an image built for Apple Silicon.</li>
+			</ul>
+			<p>The list also tells you what is not coming. There is an emulator, build tools, a platform, and platform tools, but no command-line tools. Step 5 adds those.</p>
+			{@render shot(wizard4, 'The Verify Settings screen. Setup Type is Custom. The components to download are Android Emulator, Android SDK Build-Tools 36, Android SDK Platform 37.0, Android SDK Platform-Tools, Google Play ARM 64 v8a System Image, and Sources for Android 37.0.')}
+			<h4>5. License Agreement</h4>
+			<p>There are two licenses in the left list, one for the SDK and one for the ARM system image. A name in bold with an asterisk has not been accepted yet. Click each license in turn and choose <b>Accept</b>. <b>Next</b> stays grey until both are done.</p>
+			<figure class="plate wide shots">
+				<div class="pair">
+					<a href={wizard5} target="_blank" rel="noopener"><img src={wizard5} alt="The License Agreement screen with the SDK license accepted. The ARM license is still bold with an asterisk, and the Next button is disabled." width="1400" height="1055" loading="lazy" /></a>
+					<a href={wizard6} target="_blank" rel="noopener"><img src={wizard6} alt="The License Agreement screen with both licenses accepted. No asterisks remain, and the Next button is enabled." width="1400" height="1055" loading="lazy" /></a>
+				</div>
+				<figcaption>Before and after. In the first, one license is still starred and <b>Next</b> is grey. In the second, both are accepted.</figcaption>
+			</figure>
+			<h4>6. Downloading Components</h4>
+			<p>Now it downloads, starting with the emulator. Leave it running and read ahead. When the log stops, click <b>Finish</b>.</p>
+			{@render shot(wizard7, 'The Downloading Components screen, showing the Android Emulator download at 7 percent.')}
+			<p>You are now on the Welcome screen. Look at what arrived:</p>
 			<CodeBlock id="sdk-ls" />
-			<p class="note ok"><b>You should see</b> folders such as <code>build-tools</code>, <code>emulator</code>, <code>licenses</code>, <code>platforms</code>, <code>platform-tools</code>, and <code>system-images</code>. Notice which one may be missing: <code>cmdline-tools</code>. The next step adds it.</p>
+			<p class="note ok"><b>You should see</b> folders such as <code>build-tools</code>, <code>emulator</code>, <code>licenses</code>, <code>platforms</code>, <code>platform-tools</code>, and <code>system-images</code>. Notice which one is missing: <code>cmdline-tools</code>. The next step adds it.</p>
+			<p class="side-note"><b>Chose Standard already?</b> Nothing is lost. Standard uses the same folder and much the same components. It just skips screens 3 and 4.</p>
 		</Step>
 
 		<Step n={5} slug="sdk" leg="green" seg="studio" title="Add the pieces the wizard leaves out">
 			<p>The SDK Manager is where you add and remove parts of the SDK. On the Welcome screen it is under <b>More Actions, SDK Manager</b>. With a project open it is <b>Tools, SDK Manager</b>.</p>
-			<p>It has two tabs that matter. <b>SDK Platforms</b> lists Android releases, one per API level. The wizard already installed the newest, and that is enough to start. Open <b>SDK Tools</b>:</p>
+			<p>It has two tabs that matter. <b>SDK Platforms</b> lists Android releases, one per API level. The wizard already installed the newest in step 4, and that is enough to start. Open <b>SDK Tools</b>:</p>
 			<figure class="plate">
 				<div class="pane">
 					<p class="ptitle"><span aria-hidden="true"><i></i><i></i><i></i></span>Android SDK</p>
@@ -274,7 +313,7 @@
 			<CodeBlock id="sdk-list" />
 			<p>Packages have names with semicolons in them. Installing is just naming what you want:</p>
 			<CodeBlock id="sdk-install" />
-			<p>Those four are what a build needs: the tools, the emulator, one platform to compile against, and one set of build tools. Android Studio installed its own picks already, so on your Mac this mostly reports that everything is present. On a fresh CI machine it is the whole install.</p>
+			<p>Those four are what a build needs: the tools, the emulator, one platform to compile against, and one set of build tools. The version numbers are examples. The wizard in step 4 already installed its own picks, Android 17 and build-tools 36 on my Mac, so copy the exact names from the two list commands above. On a fresh CI machine, a line like this is the whole install.</p>
 			<p class="note ok"><b>You should see</b> <code>All SDK package licenses accepted</code> from the last command, once you have answered <code>y</code> to anything it asks.</p>
 			<h4>The newer spelling: the android command</h4>
 			<p>Google's own page for <a href={SDKMANAGER}><code>sdkmanager</code></a> now marks it as deprecated in favour of a single tool called the <a href={ANDROID_CLI}>Android CLI</a>. It is a separate download from Google's site, and it was built with coding agents in mind. If you have it, the same jobs look like this:</p>
@@ -293,16 +332,17 @@
 			<p class="note ok"><b>You should see</b> a line that mentions <code>Hypervisor.Framework</code>.</p>
 			<p>Acceleration has one condition: the Android system image has to be built for the same kind of processor as your Mac. On Apple Silicon that is <code>arm64-v8a</code>. An <code>x86_64</code> image will be painfully slow or will refuse to start.</p>
 			<h4>In Android Studio</h4>
+			<p>You ticked <b>Android Virtual Device</b> in step 4, so the system image is already on disk and the Device Manager may already list a phone. If it does, skip to the play button. To make one yourself:</p>
 			<ul>
 				<li>On the Welcome screen, open <b>More Actions, Virtual Device Manager</b>. With a project open it is <b>View, Tool Windows, Device Manager</b>.</li>
 				<li>Click the <b>+</b> button, then <b>Create Virtual Device</b>.</li>
 				<li>Pick a phone, such as a recent Pixel or <b>Medium Phone</b>, and click <b>Next</b>.</li>
-				<li>Pick a system image for the newest API level. A download icon beside it means it is not installed yet, so click it and wait.</li>
+				<li>Pick a system image for the newest API level. The one from step 4 has no download icon beside it. An icon means that image is not installed yet, so click it and wait.</li>
 				<li>Give it a name you will not mind typing, and click <b>Finish</b>.</li>
 			</ul>
 			<p>Press the play button on its row. A phone appears in a window and boots.</p>
 			<h4>Or from the terminal</h4>
-			<p>The same thing in three commands, which is the version you can put in a script:</p>
+			<p>The same thing in three commands, which is the version you can put in a script. The first prints the name of the image the wizard downloaded. Put that name after <code>-k</code> in the third, in place of mine:</p>
 			<CodeBlock id="avd-create" />
 			<p>Then list what exists and start one:</p>
 			<CodeBlock id="avd-run" />
@@ -449,7 +489,7 @@
 	</section>
 	<footer>
 		<div class="colophon">
-		<p>Requirements, version numbers, and command syntax read in December 2026 from Google's Android developer pages, chiefly <a href={STUDIO_INSTALL}>Install Android Studio</a>, <a href={JDKS}>Java versions in Android builds</a>, <a href={SDKMANAGER}>sdkmanager</a>, and <a href={ADB}>adb</a>, for Android Studio Rabbit 2 and Android Gradle plugin 9.5. The check script's output is from a MacBook Pro with an M5 Max, running macOS 27.2. The sample device list is an illustration. This guide follows <a href={FIRST_GUIDE}>How to Setup Dream SWE Dev Environment on macOS</a>, by <a href="https://medium.com/@arunabhdas">Arunabh Das</a>. More on <a href="https://github.com/arunabhdas">GitHub</a>.</p>
+		<p>Requirements, version numbers, and command syntax read in December 2026 from Google's Android developer pages, chiefly <a href={STUDIO_INSTALL}>Install Android Studio</a>, <a href={JDKS}>Java versions in Android builds</a>, <a href={SDKMANAGER}>sdkmanager</a>, and <a href={ADB}>adb</a>, for Android Studio Rabbit 2 and Android Gradle plugin 9.5. The check script's output and the setup wizard screenshots are from a MacBook Pro with an M5 Max, running macOS 27.2. The sample device list is an illustration. This guide follows <a href={FIRST_GUIDE}>How to Setup Dream SWE Dev Environment on macOS</a>, by <a href="https://medium.com/@arunabhdas">Arunabh Das</a>. More on <a href="https://github.com/arunabhdas">GitHub</a>.</p>
 		<p>Android and Android Studio are trademarks of Google. No em-dashes were harmed in the making of this guide.</p>
 		<p><button class="reset" type="button" onclick={() => progress.reset()}>Clear my progress</button></p>
 		</div>

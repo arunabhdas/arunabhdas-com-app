@@ -69,3 +69,10 @@
   .android-dev .readout .big{color:#111}
 }
 .android-dev .need.wrap td:last-child code{white-space:nowrap}
+
+/* 4: setup wizard screenshots */
+.android-dev .shots a{display:block;border-radius:10px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.34)}
+.android-dev .shots img{width:100%;height:auto}
+.android-dev .shots .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.android-dev .shots .pair{grid-template-columns:1fr}}
+@media print{.android-dev .shots a{box-shadow:none}}

@@ -77,7 +77,7 @@
 	"avd-create": {
 		"lang": "sh",
 		"file": "",
-		"code": "# the system image: this Android release, with Google Play, built for Apple Silicon\nsdkmanager \"system-images;android-36;google_apis_playstore;arm64-v8a\"\n\n# hardware profiles to choose from\navdmanager list device -c\n\n# name it, point it at the image, give it a profile\navdmanager create avd -n phone -d medium_phone \\\n  -k \"system-images;android-36;google_apis_playstore;arm64-v8a\""
+		"code": "# the system image the wizard downloaded in step 4\nsdkmanager --list_installed | grep system-images\n\n# hardware profiles to choose from\navdmanager list device -c\n\n# name it, give it a profile, and point it at that image\navdmanager create avd -n phone -d medium_phone \\\n  -k \"system-images;android-36;google_apis_playstore;arm64-v8a\""
 	},
 	"avd-run": {
 		"lang": "sh",
@@ -153,7 +153,7 @@
 	"doctor-out": {
 		"lang": "text",
 		"file": "",
-		"code": "✓ chip            Apple M5 Max\n✓ memory          128 GB\n✓ macOS           27.2.1\n✓ free disk       3392 GB\n✗ Android Studio  not in /Applications or ~/Applications\n✗ ANDROID_HOME    /Users/you/Library/Android/sdk does not exist yet\n✗ adb             not on PATH\n✗ emulator        not on PATH\n✗ sdkmanager      not on PATH\n✗ avdmanager      not on PATH\n✗ JAVA_HOME       not set, so Gradle has no JDK in a terminal\n✗ platform        none installed\n✗ build-tools     none installed\n! system image    no arm64-v8a image, so no emulator yet\n! emulators       no virtual device yet\n! devices         nothing attached",
+		"code": "✓ chip            Apple M5 Max\n✓ memory          128 GB\n✓ macOS           27.2.1\n✓ free disk       3384 GB\n✓ Android Studio  2026.2, ~/Applications/Android Studio.app\n✓ ANDROID_HOME    /Users/you/Library/Android/sdk\n✗ adb             not on PATH\n✓ emulator        emulator/emulator\n✗ sdkmanager      not on PATH\n✗ avdmanager      not on PATH\n✗ JAVA_HOME       not set, so Gradle has no JDK in a terminal\n✗ platform        none installed\n✗ build-tools     none installed\n✓ system image    android-37.0/google_apis_playstore/arm64-v8a\n! emulators       no virtual device yet\n! devices         nothing attached",
 		"out": true
 	}
 }
