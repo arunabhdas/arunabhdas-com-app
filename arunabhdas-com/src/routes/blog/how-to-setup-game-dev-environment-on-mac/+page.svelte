@@ -1,6 +1,6 @@
 <script lang="ts">
 	/**
-	 * Blog post: How to Setup Game Dev Environment on Mac
+	 * Blog post: How to Setup Unreal Game Dev Environment on Mac
 	 */
 	import GameDevGuide from '$lib/components/blog/game-dev/GameDevGuide.svelte';
 	import { SITE_URL, getPost } from '$lib/blog/posts';

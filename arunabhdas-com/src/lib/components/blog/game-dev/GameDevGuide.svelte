@@ -1,6 +1,6 @@
 <script lang="ts">
 	/**
-	 * How to Setup Game Dev Environment on Mac
+	 * How to Setup Unreal Game Dev Environment on Mac
 	 * The fifth guide in the WezTerm window, set on a launch pad the night before a launch:
 	 * an engine, the one compiler that fits it, and a checklist read aloud before anything
 	 * is lit. Version numbers come from Epic's requirements page. The command output on
@@ -71,7 +71,7 @@
 			<div class="r2"><span class="f">╰─❯</span><span><span class="typed">zsh preflight.zsh</span><span class="blk"></span></span></div>
 		</div>
 		<div>
-			<h1><span>How to Setup</span><span>Game Dev</span><span>Environment</span><span>on Mac</span></h1>
+			<h1><span>How to Setup</span><span>Unreal Game Dev</span><span>Environment</span><span>on Mac</span></h1>
 			<p class="lede">Ten steps to Unreal Engine 5.8 on a Mac: the launcher, the engine, the one Xcode Epic recommends for it, and the Metal toolchain. A script at the end reads it all back and changes nothing.</p>
 			<p class="byline"><a class="start" href="#guide">Start the countdown</a><span>By <a href="https://medium.com/@arunabhdas">Arunabh Das</a></span></p>
 		</div>

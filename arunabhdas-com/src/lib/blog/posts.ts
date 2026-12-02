@@ -30,7 +30,7 @@ const allPosts: BlogPost[] = [
 	},
 	{
 		slug: 'how-to-setup-game-dev-environment-on-mac',
-		title: 'How to Setup Game Dev Environment on Mac',
+		title: 'How to Setup Unreal Game Dev Environment on Mac',
 		description:
 			'Ten steps to Unreal Engine 5.8 on a Mac: the launcher, the engine, the Xcode it expects, and the Metal toolchain, with a script to check the result.',
 		date: '2026-11-21',
