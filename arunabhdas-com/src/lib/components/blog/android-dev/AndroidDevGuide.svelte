@@ -41,6 +41,7 @@
 
 	const FIRST_GUIDE = '/blog/how-to-setup-dream-swe-dev-environment-on-macos';
 	const STUDIO = 'https://developer.android.com/studio';
+	const TOOLBOX = 'https://www.jetbrains.com/toolbox-app/';
 	const STUDIO_INSTALL = 'https://developer.android.com/studio/install';
 	const AGP = 'https://developer.android.com/build/releases/gradle-plugin';
 	const JDKS = 'https://developer.android.com/build/jdks';
@@ -85,7 +86,7 @@
 				<p>Installing Android Studio is the easy part: one command and a wizard. What trips people up comes afterwards. The wizard scatters the toolchain across five folders, tells your terminal about none of them, and leaves two separate things free to disagree about which Java to use.</p>
 				<p class="creed">Know where everything lands, and the rest is typing.</p>
 				<dl class="dest">
-					<dt>ide</dt><dd>Android Studio, from Homebrew</dd>
+					<dt>ide</dt><dd>Android Studio, from Homebrew or JetBrains Toolbox</dd>
 					<dt>sdk</dt><dd>The Android SDK in <code>~/Library/Android/sdk</code></dd>
 					<dt>terminal</dt><dd><code>adb</code>, <code>emulator</code>, and <code>sdkmanager</code> on your <code>PATH</code></dd>
 					<dt>java</dt><dd>One JDK, shared by Android Studio and the terminal</dd>
@@ -139,7 +140,7 @@
 			<table class="need wrap places">
 				<thead><tr><th>Folder</th><th>What lives there</th></tr></thead>
 				<tbody>
-					<tr><td>/Applications/Android Studio.app</td><td>The IDE, and inside it a JDK called the JetBrains Runtime. Step 3 puts it there.</td></tr>
+					<tr><td>/Applications/Android Studio.app</td><td>The IDE, and inside it a JDK called the JetBrains Runtime. Step 3 puts it there, or in <code>~/Applications</code> if you install with JetBrains Toolbox.</td></tr>
 					<tr><td>~/Library/Android/sdk</td><td>The Android SDK: platforms, build tools, <code>adb</code>, the emulator, and system images. Step 4 fills it. This is the folder that grows.</td></tr>
 					<tr><td>~/.android</td><td>Your virtual devices under <code>avd</code>, and the key <code>adb</code> uses to identify this Mac to a phone.</td></tr>
 					<tr><td>~/.gradle</td><td>Gradle's downloads and build caches, shared by every project. Step 12 adds a settings file here.</td></tr>
@@ -157,11 +158,33 @@
 		</section>
 
 		<Step n={3} slug="studio" leg="green" seg="studio" title="Install Android Studio">
-			<p>Homebrew from the first guide installs it in one line, and picks the Apple Silicon build for you:</p>
+			<p>There are two good ways to get it. Pick one and stay with it, because whichever tool installs Android Studio is also the one that should update it.</p>
+			<h4>Route A: Homebrew</h4>
+			<p>The shortest path, and the right one if you want a single Android Studio that stays on the current stable release. Homebrew from the first guide installs it in one line, and picks the Apple Silicon build for you:</p>
 			<CodeBlock id="studio-brew" />
 			<p>Prefer to do it by hand? Download the <code>.dmg</code> from <a href={STUDIO}>developer.android.com/studio</a>, taking the one marked for Apple chips, open it, and drag <b>Android Studio</b> into Applications. Either way:</p>
 			<CodeBlock id="studio-check" />
 			<p class="note ok"><b>You should see</b> a version number. Android Studio Rabbit 2 reports <code>2026.2</code>. Yours may be newer, which is fine.</p>
+			<h4>Route B: JetBrains Toolbox</h4>
+			<p>Android Studio is built on IntelliJ, and JetBrains' <a href={TOOLBOX}>Toolbox App</a> can install and manage it alongside the other JetBrains IDEs. Take this route if you want more than one Android Studio on the Mac, such as the stable release for work and a preview build for trying what is next, or if you need to stay on an older release because a project has not moved to the newest Gradle plugin.</p>
+			<p>Install the Toolbox first. If you added it in step 11 of the <a href={FIRST_GUIDE}>first guide</a>, you already have it.</p>
+			<CodeBlock id="toolbox-brew" />
+			<p>The Toolbox lives in the menu bar. Click its icon, then:</p>
+			<ul>
+				<li>Sign in if it asks. A free JetBrains account is enough, and Android Studio itself needs no license.</li>
+				<li>Scroll the list of available tools to <b>Android Studio</b> and click <b>Install</b>.</li>
+				<li>For anything other than the newest stable release, open the menu beside Android Studio instead and choose <b>Other versions</b>. Older releases and preview builds are listed there, and each one installs next to the others.</li>
+			</ul>
+			<p>The Toolbox puts apps in the Applications folder inside your home folder, not the one at the top of the disk. Check what arrived:</p>
+			<CodeBlock id="toolbox-check" />
+			<p class="note ok"><b>You should see</b> one line per installed Android Studio, then a version number.</p>
+			<p>Three things are different from here on if you chose this route:</p>
+			<ul>
+				<li><b>The path.</b> Wherever this guide writes <code>/Applications/Android Studio.app</code>, yours is <code>~/Applications/Android Studio.app</code>. Step 7 has a block for it.</li>
+				<li><b>Updates.</b> The Toolbox offers them, and its settings for each tool let you update automatically or only when you say so. Do not also install the Homebrew cask.</li>
+				<li><b>Going back.</b> After an update, the same menu offers a rollback to the version you had before. That is the quickest way out when a new release breaks a project.</li>
+			</ul>
+			<p class="side-note"><b>Several versions, one SDK.</b> Every Android Studio you install shares the SDK in <code>~/Library/Android/sdk</code> and the emulators in <code>~/.android</code>. Only the IDE and its bundled JDK are duplicated.</p>
 			<p class="note"><b>Skip the other Android casks.</b> Homebrew also offers <code>android-commandlinetools</code> and <code>android-platform-tools</code>. They are good on a build server that has no IDE. Here they would create a second SDK in a different folder, which is exactly what rule one is there to prevent.</p>
 		</Step>
 
@@ -236,6 +259,9 @@
 			<h4>The simple choice: the JDK inside Android Studio</h4>
 			<p>You already have it, it is the one Google tests with, and it updates when the IDE does.</p>
 			<CodeBlock id="jdk-studio" />
+			<p>If the Toolbox installed Android Studio in step 3, the app is in your home folder, so use this block instead:</p>
+			<CodeBlock id="jdk-toolbox" />
+			<p>Then, with either one:</p>
 			<CodeBlock id="jdk-check" />
 			<p class="note ok"><b>You should see</b> the path you just set, then an OpenJDK version of 17 or higher that mentions JetBrains.</p>
 			<h4>Already have Java from SDKMAN?</h4>
@@ -405,7 +431,7 @@
 			<p>A green tick means the row is ready. A red cross is something a step above fixes: steps 3 to 5 for Android Studio and the SDK, step 6 for the four commands, step 7 for Java. A yellow mark is not a fault. It means there is no emulator yet, or no phone attached right now.</p>
 			<p>After step 9, everything down to <code>emulators</code> should be green. The <code>devices</code> row turns green whenever an emulator is running or a phone is plugged in.</p>
 			<h4>Keeping it current</h4>
-			<p>Android Studio updates itself from <b>Android Studio, Check for Updates</b>, or with <code>brew upgrade --cask android-studio</code> if you installed it that way. Use one or the other. SDK packages update from the SDK Manager window, or with <code>sdkmanager --update</code>.</p>
+			<p>Android Studio updates itself from <b>Android Studio, Check for Updates</b>, with <code>brew upgrade --cask android-studio</code>, or from JetBrains Toolbox, depending on how you installed it in step 3. Use one and only one. SDK packages update from the SDK Manager window, or with <code>sdkmanager --update</code>.</p>
 			<p>A new Android Studio usually offers to raise each project's Android Gradle plugin as well. That is a change to the project, so do it on a branch. The plugin's <a href={AGP}>release notes</a> list the Gradle, JDK, and build-tools versions each release needs.</p>
 		</div>
 	</main>
