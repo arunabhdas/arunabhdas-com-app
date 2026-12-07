@@ -411,6 +411,7 @@
 					<thead><tr><th>Language</th><th>Manager</th><th>Pin</th><th>Project file</th></tr></thead>
 					<tbody>
 						<tr><td>Node.js</td><td>fnm</td><td>latest LTS</td><td><code>.nvmrc</code></td></tr>
+						<tr><td>Node packages</td><td>pnpm</td><td>12</td><td><code>package.json</code></td></tr>
 						<tr><td>Python</td><td>pyenv + pipx</td><td>3.12</td><td><code>.python-version</code></td></tr>
 						<tr><td>Ruby</td><td>chruby + ruby-install</td><td>3.4</td><td><code>.ruby-version</code></td></tr>
 						<tr><td>Java and Kotlin</td><td>SDKMAN</td><td>21 LTS</td><td><code>.sdkmanrc</code></td></tr>
@@ -425,6 +426,15 @@
 			<p>Install only what you use. The <code>~/.zshrc</code> from step 5 already knows about all of them.</p>
 			<h4>Node.js</h4>
 			<CodeBlock id="node" />
+			<h4>pnpm</h4>
+			<p>npm comes with Node. pnpm is the package manager I use instead: it keeps one copy of each package version on disk and links it into every project, so installs are quick and <code>node_modules</code> stays small. pnpm 12 is a single native program, so it does not need Node to run and it does not vanish when fnm switches Node versions. Install it with pnpm's own script, not through npm or Homebrew:</p>
+			<CodeBlock id="pnpm" />
+			<p><code>which pnpm</code> should answer with a path under <code>~/Library/pnpm</code>. The script adds a short block to the end of your <code>~/.zshrc</code> that sets <code>PNPM_HOME</code> and puts it on <code>PATH</code>, which is why the shell restarts before the check.</p>
+			<p>In a project, the everyday commands look like this:</p>
+			<CodeBlock id="pnpm-use" />
+			<p>pnpm updates itself. Homebrew is not involved:</p>
+			<CodeBlock id="pnpm-update" />
+			<p class="note"><b>Pin it per project.</b> A <code>packageManager</code> line in <code>package.json</code>, such as <code>"packageManager": "pnpm@12.26.0"</code>, tells pnpm which version that project wants, and pnpm runs that version there. It follows rule two: the project's own file wins.</p>
 			<h4>Python</h4>
 			<CodeBlock id="python" />
 			<p class="note"><b>Why the long list?</b> pyenv compiles Python from source, and those libraries are what give you working <code>ssl</code>, <code>sqlite3</code>, and <code>tkinter</code> modules.</p>

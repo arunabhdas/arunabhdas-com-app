@@ -139,6 +139,21 @@
 		"file": "",
 		"code": "brew install fnm\nexec zsh -l\nfnm install --lts\nfnm default lts-latest\nfnm use default\nnode --version"
 	},
+	"pnpm": {
+		"lang": "sh",
+		"file": "",
+		"code": "curl -fsSL https://get.pnpm.io/install.sh | sh -\nexec zsh -l\npnpm --version\nwhich pnpm"
+	},
+	"pnpm-use": {
+		"lang": "sh",
+		"file": "",
+		"code": "pnpm install          # install what package.json lists\npnpm add zod          # add a dependency\npnpm add -D vitest    # add a dev dependency\npnpm dev              # run a script from package.json\npnpm dlx cowsay moo   # run a package once, like npx"
+	},
+	"pnpm-update": {
+		"lang": "sh",
+		"file": "",
+		"code": "pnpm self-update"
+	},
 	"python": {
 		"lang": "sh",
 		"file": "",
@@ -298,12 +313,12 @@
 	"health-check": {
 		"lang": "sh",
 		"file": "",
-		"code": "for tool in brew nvim rg tree-sitter claude codex pi herdr fnm \\\n  pyenv pipx chruby sdk rustc go gpg git-crypt; do\n  if command -v \"$tool\" >/dev/null; then\n    print -P \"%F{green}✓%f $tool\"\n  else\n    print -P \"%F{red}✗%f $tool\"\n  fi\ndone"
+		"code": "for tool in brew nvim rg tree-sitter claude codex pi herdr fnm pnpm \\\n  pyenv pipx chruby sdk rustc go gpg git-crypt; do\n  if command -v \"$tool\" >/dev/null; then\n    print -P \"%F{green}✓%f $tool\"\n  else\n    print -P \"%F{red}✗%f $tool\"\n  fi\ndone"
 	},
 	"weekly-update": {
 		"lang": "sh",
 		"file": "",
-		"code": "brew update && brew upgrade && brew cleanup\nrustup update"
+		"code": "brew update && brew upgrade && brew cleanup\nrustup update\npnpm self-update"
 	},
 	"inventory": {
 		"lang": "sh",
