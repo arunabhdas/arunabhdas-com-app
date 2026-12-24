@@ -1,5 +1,5 @@
 /**
- * A small highlighter for the guides' shell, Lua, JSON, Vim, Swift, and TypeScript snippets.
+ * A small highlighter for the guides' shell, Lua, JSON, Vim, Swift, TypeScript, and C# snippets.
  * Every string is escaped here, so the result is safe to render with {@html}.
  */
 const TOKEN =
@@ -102,8 +102,18 @@ const TS_TOKEN =
 	/(?<c>\/\/.*$|\/\*.*?\*\/)|(?<s>"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|(?<r>(?<=[(=:,[!&|?]\s?)\/(?![/*\s])(?:[^/\\\n]|\\.)+\/[gimsuy]*)|(?<k>\b(?:as|async|await|break|case|catch|class|const|continue|default|else|export|extends|false|finally|for|from|function|if|import|in|new|null|of|private|return|static|switch|this|throw|true|try|type|typeof|undefined|void|while)\b)|(?<v>\b[A-Z][A-Za-z0-9]*\b)/g;
 const TS_CLASS: Record<string, string> = { c: 't-c', s: 't-s', r: 't-s', k: 't-k', v: 't-v' };
 
+const CS_TOKEN =
+	/(?<c>\/\/.*$)|(?<s>"(?:[^"\\]|\\.)*")|(?<f>\b\d+(?:\.\d+)?f?\b)|(?<k>\b(?:class|else|float|if|new|null|private|public|return|static|typeof|using|var|void)\b)|(?<v>\b[A-Z][A-Za-z0-9]*\b)/g;
+const CS_CLASS: Record<string, string> = { c: 't-c', s: 't-s', f: 't-f', k: 't-k', v: 't-v' };
+
 export function highlight(code: string, lang: string) {
 	if (lang === 'swift') return highlightSwift(code);
+	if (lang === 'cs') {
+		return code
+			.split('\n')
+			.map((line) => highlightWith(line, CS_TOKEN, CS_CLASS))
+			.join('\n');
+	}
 	if (lang === 'ts') {
 		return code
 			.split('\n')

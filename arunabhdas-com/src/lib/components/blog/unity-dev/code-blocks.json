@@ -1,0 +1,96 @@
+{
+	"mac-check": {
+		"lang": "sh",
+		"file": "",
+		"code": "uname -m                               # arm64 means Apple silicon\nsysctl -n machdep.cpu.brand_string     # which chip\necho $(( $(sysctl -n hw.memsize) / 1073741824 )) GB memory\nsw_vers -productVersion                # macOS\ndf -g /System/Volumes/Data | awk 'NR==2 {print $4 \" GB free\"}'"
+	},
+	"mac-out": {
+		"lang": "text",
+		"file": "",
+		"code": "arm64\nApple M5 Max\n128 GB memory\n27.2.1\n3315 GB free",
+		"out": true
+	},
+	"xcode-version": {
+		"lang": "sh",
+		"file": "",
+		"code": "xcodebuild -version"
+	},
+	"xcode-version-out": {
+		"lang": "text",
+		"file": "",
+		"code": "Xcode 27.0\nBuild version 27A266a",
+		"out": true
+	},
+	"xcode-select": {
+		"lang": "sh",
+		"file": "",
+		"code": "sudo xcode-select -s /Applications/Xcode.app\nxcodebuild -version"
+	},
+	"lfs-install": {
+		"lang": "sh",
+		"file": "",
+		"code": "brew install git git-lfs\ngit lfs install               # once per Mac: adds the LFS hooks to your Git config\nbrew install --cask blender"
+	},
+	"lfs-check": {
+		"lang": "sh",
+		"file": "",
+		"code": "git lfs version"
+	},
+	"lfs-out": {
+		"lang": "text",
+		"file": "",
+		"code": "git-lfs/3.8.1 (GitHub; darwin arm64; go 1.27.3)",
+		"out": true
+	},
+	"hub-brew": {
+		"lang": "sh",
+		"file": "",
+		"code": "brew install --cask unity-hub"
+	},
+	"cli-install": {
+		"lang": "sh",
+		"file": "",
+		"code": "brew install --cask unity-cli\nunity auth login              # the same Unity account as the Hub\nunity editors -i              # the editors installed on this Mac\nunity doctor                  # Unity's own check of the setup"
+	},
+	"cli-rebuild": {
+		"lang": "sh",
+		"file": "",
+		"code": "unity install lts -m ios appletv"
+	},
+	"boxcart": {
+		"lang": "cs",
+		"file": "Assets/BoxCart.cs",
+		"code": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\n[RequireComponent(typeof(Rigidbody))]\npublic class BoxCart : MonoBehaviour\n{\n    [SerializeField] float maxSpeed = 11f;   // metres per second, about 40 km/h\n    [SerializeField] float turnSpeed = 90f;  // degrees per second\n    [SerializeField] Vector3 cameraOffset = new Vector3(0f, 4f, -8f);\n\n    Rigidbody body;\n    Transform cam;\n    float throttle;\n    float steer;\n\n    void Awake()\n    {\n        body = GetComponent<Rigidbody>();\n        cam = Camera.main.transform;\n    }\n\n    // Every frame: read input.\n    void Update()\n    {\n        throttle = 0f;\n        steer = 0f;\n\n        var keys = Keyboard.current;\n        if (keys != null)\n        {\n            if (keys.wKey.isPressed) throttle += 1f;\n            if (keys.sKey.isPressed) throttle -= 1f;\n            if (keys.dKey.isPressed) steer += 1f;\n            if (keys.aKey.isPressed) steer -= 1f;\n        }\n\n        // On a phone: hold a finger down to go, left or right of centre to steer.\n        var touch = Touchscreen.current;\n        if (touch != null && touch.primaryTouch.press.isPressed)\n        {\n            float x = touch.primaryTouch.position.ReadValue().x;\n            throttle = 1f;\n            steer = x / Screen.width * 2f - 1f;\n        }\n    }\n\n    // Fixed time steps: move physics objects here.\n    void FixedUpdate()\n    {\n        Vector3 velocity = transform.forward * (throttle * maxSpeed);\n        velocity.y = body.linearVelocity.y;\n        body.linearVelocity = velocity;\n\n        float turn = steer * turnSpeed * Time.fixedDeltaTime;\n        body.MoveRotation(body.rotation * Quaternion.Euler(0f, turn, 0f));\n    }\n\n    // After everything has moved: follow with the camera.\n    void LateUpdate()\n    {\n        cam.position = transform.position + transform.rotation * cameraOffset;\n        cam.LookAt(transform.position + Vector3.up);\n    }\n}"
+	},
+	"lfs-track": {
+		"lang": "sh",
+		"file": "",
+		"code": "git lfs track \"*.fbx\" \"*.png\" \"*.exr\" \"*.wav\" \"*.psd\"\ngit add .gitattributes"
+	},
+	"gitignore": {
+		"lang": "text",
+		"file": ".gitignore",
+		"code": "/Library/\n/Temp/\n/Logs/\n/UserSettings/\n/Builds/"
+	},
+	"claude-plugin": {
+		"lang": "text",
+		"file": "",
+		"code": "/plugin marketplace add Unity-Technologies/unity-agent-plugin\n/plugin install unity@unity-agent-plugin"
+	},
+	"claude-pipeline": {
+		"lang": "sh",
+		"file": "",
+		"code": "unity pipeline install\nunity status"
+	},
+	"check": {
+		"lang": "sh",
+		"file": "check.zsh",
+		"code": "#!/bin/zsh\n# check.zsh: read what Unity 6.7 needs from this Mac, to run and to build for Apple devices. It changes nothing.\nhub=\"/Applications/Unity Hub.app\"\neditors=/Applications/Unity/Hub/Editor\ntypeset -A tone=(✓ green ! yellow ✗ red)\nrow() {  # mark, label, what was found\n  print -P \"%F{${tone[$1]}}$1%f ${(r:11:)2} $3\"\n}\n\nif [[ $(uname -m) == arm64 ]]; then row ✓ chip \"$(sysctl -n machdep.cpu.brand_string)\"\nelse row ✗ chip \"$(sysctl -n machdep.cpu.brand_string), Unity's Intel editor is deprecated\"; fi\n\nos=$(sw_vers -productVersion)\nif (( ${os%%.*} >= 13 )); then row ✓ macOS \"$os\"\nelse row ✗ macOS \"$os, Unity 6.7 asks for 13 or later\"; fi\n\nxc=$(xcodebuild -version 2>/dev/null | head -1)\nif   [[ -z $xc ]];                    then row ✗ Xcode \"no full Xcode is selected\"\nelif (( ${${xc#Xcode }%%.*} >= 26 )); then row ✓ Xcode \"${xc#Xcode }\"\nelse row ✗ Xcode \"${xc#Xcode }, Unity 6.7 asks for 26 or later\"; fi\n\nif lfs=$(git lfs version 2>/dev/null); then row ✓ \"Git LFS\" \"${lfs%% *}\"\nelse row ✗ \"Git LFS\" \"not installed\"; fi\n\nif [[ -d $hub ]]; then row ✓ \"Unity Hub\" \"$(defaults read \"$hub/Contents/Info\" CFBundleShortVersionString 2>/dev/null)\"\nelse row ✗ \"Unity Hub\" \"not in /Applications\"; fi\n\nall=($editors/*(N/))            # every editor the Hub has installed\nlts=($editors/6000.7.*(N/))     # the 6.7 ones\nif   (( $#lts )); then ed=$lts[-1]; row ✓ editor \"${ed:t}\"\nelif (( $#all )); then ed=$all[-1]; row ! editor \"${ed:t}, this guide is for 6000.7\"\nelse ed=\"\"; row ✗ editor \"none in $editors\"; fi\n\nif [[ -n $ed ]]; then\n  mods=($ed/PlaybackEngines/*(N/:t))\n  if [[ \" $mods \" == *\" iOSSupport \"* ]]; then row ✓ modules \"$mods\"\n  else row ✗ modules \"no iOSSupport among: ${mods:-nothing}\"; fi\nelse row ✗ modules \"no editor to look in\"; fi\n\nif [[ -d \"/Applications/Visual Studio Code.app\" ]] || command -v code >/dev/null; then row ✓ \"VS Code\" \"installed\"\nelse row ! \"VS Code\" \"not found, which is fine if you use Rider\"; fi\n\nif cli=$(command -v unity); then row ✓ \"Unity CLI\" \"$cli\"\nelse row ✗ \"Unity CLI\" \"no unity on the PATH\"; fi\n\nif [[ -d /Applications/Blender.app ]]; then row ✓ Blender \"installed\"\nelse row ! Blender \"not found, and not needed until you model something\"; fi"
+	},
+	"check-out": {
+		"lang": "text",
+		"file": "",
+		"code": "✓ chip        Apple M5 Max\n✓ macOS       27.2.1\n✓ Xcode       27.0\n✓ Git LFS     git-lfs/3.8.1\n✗ Unity Hub   not in /Applications\n✗ editor      none in /Applications/Unity/Hub/Editor\n✗ modules     no editor to look in\n! VS Code     not found, which is fine if you use Rider\n✗ Unity CLI   no unity on the PATH\n✓ Blender     installed",
+		"out": true
+	}
+}

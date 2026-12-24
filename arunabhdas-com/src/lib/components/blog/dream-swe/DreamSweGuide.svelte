@@ -427,12 +427,15 @@
 			<h4>Node.js</h4>
 			<CodeBlock id="node" />
 			<h4>pnpm</h4>
-			<p>npm comes with Node. pnpm is the package manager I use instead: it keeps one copy of each package version on disk and links it into every project, so installs are quick and <code>node_modules</code> stays small. pnpm 12 is a single native program, so it does not need Node to run and it does not vanish when fnm switches Node versions. Install it with pnpm's own script, not through npm or Homebrew:</p>
+			<p>npm comes with Node. pnpm is the package manager I use instead: it keeps one copy of each package version on disk and links it into every project, so installs are quick and <code>node_modules</code> stays small. pnpm 12 is a single native program, so it does not need Node to run and it does not vanish when fnm switches Node versions. There are two good ways to install it. Pick one, not both. The first is pnpm's own script:</p>
 			<CodeBlock id="pnpm" />
 			<p><code>which pnpm</code> should answer with a path under <code>~/Library/pnpm</code>. The script adds a short block to the end of your <code>~/.zshrc</code> that sets <code>PNPM_HOME</code> and puts it on <code>PATH</code>, which is why the shell restarts before the check.</p>
+			<p>Or with Homebrew. The formula is kept by Homebrew and brings no <code>node</code> with it, so rule three still holds. This route leaves <code>~/.zshrc</code> alone, and <code>which pnpm</code> answers <code>/opt/homebrew/bin/pnpm</code>.</p>
+			<CodeBlock id="pnpm-brew" />
+			<p class="note"><b>Skip <code>npm install -g pnpm</code>.</b> It ties pnpm to one Node version, and fnm keeps a separate set of global packages for each version it installs.</p>
 			<p>In a project, the everyday commands look like this:</p>
 			<CodeBlock id="pnpm-use" />
-			<p>pnpm updates itself. Homebrew is not involved:</p>
+			<p>Updates depend on the route. With Homebrew, the weekly <code>brew upgrade</code> at the end of this guide covers pnpm. With the script, pnpm updates itself:</p>
 			<CodeBlock id="pnpm-update" />
 			<p class="note"><b>Pin it per project.</b> A <code>packageManager</code> line in <code>package.json</code>, such as <code>"packageManager": "pnpm@12.26.0"</code>, tells pnpm which version that project wants, and pnpm runs that version there. It follows rule two: the project's own file wins.</p>
 			<h4>Python</h4>

@@ -144,6 +144,11 @@
 		"file": "",
 		"code": "curl -fsSL https://get.pnpm.io/install.sh | sh -\nexec zsh -l\npnpm --version\nwhich pnpm"
 	},
+	"pnpm-brew": {
+		"lang": "sh",
+		"file": "",
+		"code": "brew install pnpm\npnpm --version\nwhich pnpm"
+	},
 	"pnpm-use": {
 		"lang": "sh",
 		"file": "",
@@ -318,7 +323,7 @@
 	"weekly-update": {
 		"lang": "sh",
 		"file": "",
-		"code": "brew update && brew upgrade && brew cleanup\nrustup update\npnpm self-update"
+		"code": "brew update && brew upgrade && brew cleanup\nrustup update\npnpm self-update    # skip if pnpm came from Homebrew"
 	},
 	"inventory": {
 		"lang": "sh",

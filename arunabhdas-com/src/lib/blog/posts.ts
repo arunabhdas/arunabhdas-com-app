@@ -18,6 +18,17 @@ export type BlogPost = {
 
 const allPosts: BlogPost[] = [
 	{
+		slug: 'how-to-setup-unity-game-dev-environment-on-mac',
+		title: 'How to Setup Unity Game Dev Environment on Mac',
+		description:
+			'Fourteen steps to Unity 6.7 LTS on a Mac: Xcode, the Hub, the editor and its Apple modules, then a box cart you drive on your own iPhone, with a script to check the result.',
+		date: '2026-12-23',
+		readingMinutes: 15,
+		tags: ['Unity', 'Game Dev', 'macOS', 'Xcode', 'iOS'],
+		cover: '/blog/covers/how-to-setup-unity-game-dev-environment-on-mac.jpg',
+		coverAlt: 'A box cart with a green lantern on a grid plane at night, facing a city of cubes, with the post title.'
+	},
+	{
 		slug: 'how-to-setup-godot-game-dev-environment-on-mac',
 		title: 'How to Setup Godot Game Dev Environment on Mac',
 		description:
